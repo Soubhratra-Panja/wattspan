@@ -1,7 +1,7 @@
 'use strict';
 // Keep the offline copy confined to this app on shared GitHub Pages origins.
 const prefix = 'wattspan-shell-';
-const cacheName = prefix + 'v1';
+const cacheName = prefix + 'v2';
 const urls = [
   './',
   './index.html',
