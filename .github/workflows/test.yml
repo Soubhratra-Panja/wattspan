@@ -1,0 +1,30 @@
+name: Test WattSpan
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node --test tests.cjs
+      - run: node build.cjs
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.58.2
+      - run: npx playwright install --with-deps chromium --only-shell
+      - run: node browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: WattSpan-test-output
+          path: build/
+          retention-days: 14

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#143c3a" />
+    <meta
+      name="description"
+      content="Plan a power cut offline. Protect essential devices, schedule a fan and compare how long your battery will last."
+    />
+    <meta property="og:image" content="https://soubhratra-panja.github.io/wattspan/preview.jpg" />
+    <title>WattSpan · Power-cut planner</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="engine.js"></script>
+    <script defer src="display.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <a href="./" class="brand"><img alt="" src="mark.svg" width="36" height="36" />WattSpan</a>
+        <span class="divider"></span><span class="tagline">Power-cut planner</span>
+        <div class="right actions">
+          <span id="connect" class="note" role="status">Local session</span>
+          <button
+            id="help"
+            class="icon"
+            title="How it works"
+            aria-label="How it works"
+            data-icon="help"
+          ></button>
+          <button id="export" class="outline" data-icon="download">Export plan</button>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript>Enable JavaScript to calculate your plan.</noscript>
+      <div class="row heading">
+        <div>
+          <div class="eyebrow">BACKUP POWER</div>
+          <h1>Your outage plan</h1>
+        </div>
+        <div class="actions">
+          <button id="undo" data-icon="undo" disabled>Undo</button
+          ><button id="reset" data-icon="reset">Load example</button>
+        </div>
+      </div>
+      <div id="storageWarning" role="alert" hidden></div>
+      <div class="workspace">
+        <div class="results">
+          <section class="sky" aria-label="Battery forecast">
+            <div class="vista" id="vista"></div>
+            <div class="sky-top">
+              <div>
+                <div class="kicker">Estimated power until</div>
+                <h2 id="until">—</h2>
+                <div id="runtime"></div>
+              </div>
+              <div class="pill" id="verdict"></div>
+            </div>
+            <div class="plot" id="chart"></div>
+            <div id="range" hidden></div>
+          </section>
+          <section class="panel schedule">
+            <div class="row">
+              <h2>Device timeline</h2>
+              <button id="baseline" class="quiet" data-icon="compare">Save baseline</button>
+            </div>
+            <div id="timeline"></div>
+            <div class="row legend">
+              <span><i class="dot"></i>Running</span><span><i class="dash"></i>Target</span
+              ><span id="nextday"></span>
+            </div>
+            <div id="comparison" hidden></div>
+          </section>
+        </div>
+        <div class="controls">
+          <section class="panel budget">
+            <div class="row">
+              <h2>Battery &amp; timing</h2>
+              <button id="editBudget" class="quiet" data-icon="edit">Edit</button>
+            </div>
+            <div class="energy">
+              <span class="battery-icon" data-icon="battery"></span><strong id="wh"></strong
+              ><span> usable</span><span id="source"></span>
+            </div>
+            <div class="times">
+              <label>Power cut starts<input id="start" type="time" required /></label
+              ><label>Keep power until<input id="target" type="time" required /></label>
+            </div>
+            <p class="error" id="timeError" role="alert"></p>
+          </section>
+          <section class="panel devices">
+            <div class="row">
+              <h2>Devices <span id="load"></span></h2>
+              <button id="add" class="quiet" data-icon="plus">Add device</button>
+            </div>
+            <div id="devices"></div>
+            <p class="sub" id="priority">
+              Pinned devices stay on. Flexible devices get power in list order.
+            </p>
+            <button class="primary" id="optimize" data-icon="spark">Plan to target</button>
+            <p class="sub" id="hint"></p>
+            <div id="advice" role="status" hidden></div>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <span>Estimates only. Actual battery performance varies.</span
+        ><button id="clear">Clear local data</button
+        ><a href="https://github.com/Soubhratra-Panja/wattspan">Source code ↗</a>
+      </footer>
+    </main>
+    <dialog id="modal" aria-labelledby="title">
+      <div class="row">
+        <h2 id="title"></h2>
+        <button type="button" class="icon" id="close" data-icon="close" aria-label="Close"></button>
+      </div>
+      <div id="inside"></div>
+    </dialog>
+    <div id="toast" hidden role="status"></div>
+  </body>
+</html>
